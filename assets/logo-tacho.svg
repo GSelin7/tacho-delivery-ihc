@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" fill="none" role="img" aria-label="Tacho — Cozinha Mineira">
+  <g stroke="#A63A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 17h20v3.5a9.5 9.5 0 0 1-9.5 9.5h-1A9.5 9.5 0 0 1 8 20.5V17Z" fill="#F6E3DC"/>
+    <path d="M8 19H5.2a1.7 1.7 0 0 1-1.7-1.7v-.3A1.5 1.5 0 0 1 5 15.5h3"/>
+    <path d="M28 19h2.8a1.7 1.7 0 0 0 1.7-1.7v-.3a1.5 1.5 0 0 0-1.5-1.5h-3"/>
+    <path d="M14 12.5c0-1.6 1.2-2.2 1.2-3.7"/>
+    <path d="M20.5 12.5c0-1.6 1.2-2.2 1.2-3.7"/>
+  </g>
+  <text x="41" y="25" fill="#231D18" font-family="Fraunces, Georgia, serif" font-size="24" font-weight="600" letter-spacing="-0.03em">tacho</text>
+</svg>

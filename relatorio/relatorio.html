@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatório de Entrega — Prototipação de Aplicativo de Delivery (Tacho)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 16mm 18mm 16mm;
+    }
+
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FCF9F4;
+      --surface-muted: #EFE8DC;
+      --border: #DDD2C0;
+      --border-strong: #C5B69F;
+      --ink: #231D18;
+      --ink-2: #52473D;
+      --ink-3: #6B5F53;
+      --accent: #A63A1F;
+      --accent-soft: #F6E3DC;
+      --olive: #2F5233;
+      --olive-soft: #E2ECE2;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 10pt;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 9px;
+      color: var(--ink-2);
+    }
+
+    ul, ol {
+      margin: 4px 0 10px;
+      padding-left: 18px;
+      color: var(--ink-2);
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    strong {
+      color: var(--ink);
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .avoid-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* ================= CAPA ================= */
+    .cover {
+      height: 260mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12mm 10mm;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .cover__top {
+      text-align: center;
+      border-bottom: 1.5px solid var(--border-strong);
+      padding-bottom: 14px;
+    }
+
+    .cover__inst {
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .cover__course {
+      font-size: 10pt;
+      color: var(--ink-2);
+      margin-top: 4px;
+    }
+
+    .cover__center {
+      text-align: center;
+      padding: 10mm 4mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cover__eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 9pt;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .cover__title {
+      font-size: 23pt;
+      line-height: 1.18;
+      max-width: 18ch;
+    }
+
+    .cover__subtitle {
+      font-size: 11.5pt;
+      color: var(--ink-2);
+      max-width: 48ch;
+      margin: 0;
+    }
+
+    .cover__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    .cover__brand img {
+      height: 28px;
+    }
+
+    .cover__brand span {
+      font-size: 9.5pt;
+      color: var(--ink-2);
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
+    }
+
+    .cover__preview {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .cover__preview img {
+      height: 225px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 18px rgba(35, 29, 24, 0.12);
+    }
+
+    .cover__meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+      font-size: 9.5pt;
+    }
+
+    .meta-item__label {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      font-weight: 700;
+    }
+
+    .meta-item__val {
+      color: var(--ink);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* ================= TÍTULOS DE SEÇÃO ================= */
+    .sec-title {
+      font-size: 15.5pt;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .sec-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .sub-title {
+      font-size: 11.5pt;
+      color: var(--ink);
+      margin: 14px 0 6px;
+    }
+
+    /* ================= CAIXAS E TABELAS ================= */
+    .callout {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin: 10px 0 14px;
+    }
+
+    .callout--olive {
+      border-left-color: var(--olive);
+      background: #F4F7F4;
+    }
+
+    .callout__title {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      font-size: 10pt;
+    }
+
+    .link-box {
+      background: var(--surface);
+      border: 1.5px dashed var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      font-size: 9.5pt;
+    }
+
+    .link-box code {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 5px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 600;
+      font-size: 9pt;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 8.8pt;
+    }
+
+    table.data-table th {
+      background: var(--ink);
+      color: #FCF9F4;
+      text-align: left;
+      padding: 7px 9px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+    }
+
+    table.data-table td {
+      padding: 6.5px 9px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-2);
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: var(--surface);
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* ================= FLUXO VISUAL ================= */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 7px;
+      padding: 8px 9px;
+      font-size: 8.5pt;
+    }
+
+    .flow-step__num {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .flow-step__title {
+      font-weight: 700;
+      color: var(--ink);
+      margin: 2px 0 3px;
+      font-size: 9pt;
+    }
+
+    /* ================= MODELO OFICIAL DA SEÇÃO 9 ================= */
+    .iface-card {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .iface-card th.iface-head {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 12pt;
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+
+    .iface-head__num {
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .iface-card td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 9.2pt;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+
+    .iface-card tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .iface-img-cell {
+      background: #FBF9F5;
+      text-align: center;
+      padding: 12px !important;
+    }
+
+    .iface-shots {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .shot-figure {
+      margin: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .shot-figure img {
+      height: 365px;
+      width: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.12);
+    }
+
+    .shot-figure--trio img {
+      height: 325px;
+    }
+
+    .shot-figure--desktop img {
+      height: 172px;
+      border-radius: 8px;
+    }
+
+    .shot-figure figcaption {
+      font-size: 7.8pt;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .field-tag {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    /* ================= COMPARATIVO RESPONSIVO ================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 8px 0 12px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 8.6pt;
+      line-height: 1.4;
+    }
+
+    .mini-card h4 {
+      font-family: var(--font-sans);
+      font-size: 9.5pt;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       CAPA
+       ========================================================= -->
+  <section class="cover">
+    <div class="cover__top">
+      <div class="cover__inst">[NOME DA INSTITUIÇÃO DE ENSINO]</div>
+      <div class="cover__course">[Nome do Curso] · Disciplina: Interface Humano-Computador</div>
+    </div>
+
+    <div class="cover__center">
+      <span class="cover__eyebrow">Atividade Prática · Relatório de Entrega</span>
+      <h1 class="cover__title">Prototipação de alta fidelidade de um aplicativo de delivery para restaurante</h1>
+      <p class="cover__subtitle">
+        Proposta centrada no usuário para o restaurante fictício <strong>Tacho · Cozinha Mineira</strong>, cobrindo da descoberta do cardápio ao acompanhamento em tempo real da entrega.
+      </p>
+
+      <div class="cover__brand">
+        <img src="../assets/logo-tacho.svg" alt="Logotipo Tacho">
+        <span>Cozinha Mineira Contemporânea · Santa Tereza, Belo Horizonte</span>
+      </div>
+
+      <div class="cover__preview">
+        <img src="../prints/390x844/01-entrada.png" alt="Tela de entrada Tacho">
+        <img src="../prints/390x844/02-inicio.png" alt="Tela inicial do cardápio Tacho">
+        <img src="../prints/390x844/08-acompanhamento.png" alt="Tela de acompanhamento do pedido">
+      </div>
+    </div>
+
+    <div class="cover__meta">
+      <div>
+        <div class="meta-item__label">Integrantes da equipe</div>
+        <div class="meta-item__val">Gabriel Selin de Almeida - 844055</div>
+        <div class="meta-item__val">[Nome Completo do Integrante 2]</div>
+      </div>
+      <div>
+        <div class="meta-item__label">Professor(a)</div>
+        <div class="meta-item__val">[Nome do(a) Professor(a)]</div>
+        <div class="meta-item__label" style="margin-top:8px">Data de entrega</div>
+        <div class="meta-item__val">30 de novembro de 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SEÇÕES 1, 2 E 3: PROBLEMA, RESTAURANTE, PÚBLICO E LINK
+       ========================================================= -->
+  <section class="page-break">
+    <h2 class="sec-title"><span class="sec-num">1.</span> Problema, Restaurante Proposto e Público-Alvo</h2>
+
+    <h3 class="sub-title">1.1 Contexto e dores identificadas</h3>
+    <p>
+      Um restaurante de médio porte, que combina salão presencial e entregas na região, hoje recebe pedidos quase exclusivamente por telefone e WhatsApp. Esse processo manual gera quatro problemas recorrentes na experiência do cliente: <strong>demora para ser atendido</strong> em horários de pico, <strong>erros em itens, pontos de preparo e adicionais</strong>, <strong>falta de transparência sobre taxas de entrega e prazos</strong> e <strong>nenhuma visibilidade do andamento</strong> depois que o pedido é confirmado.
+    </p>
+
+    <h3 class="sub-title">1.2 O restaurante proposto: Tacho · Cozinha Mineira</h3>
+    <p>
+      Para dar autenticidade ao projeto e evitar soluções genéricas, concebemos o <strong>Tacho</strong>, um restaurante de comida mineira contemporânea localizado no bairro Santa Tereza, em Belo Horizonte (MG). O cardápio traz 15 itens realistas com gramaturas, preços coerentes em reais, prazos por distância e alergênicos — como <em>Feijão tropeiro do Tacho</em>, <em>Tutu à mineira com lombo</em>, <em>Frango com quiabo e angu</em>, <em>Costelinha no molho de jabuticaba</em>, <em>Pão de queijo da Canastra</em> e <em>Doce de leite de tacho com queijo</em>.
+    </p>
+
+    <h3 class="sub-title">1.3 Público-alvo e cenário de uso</h3>
+    <ul>
+      <li><strong>Clientes locais de diferentes perfis tecnológicos:</strong> desde moradores habituados a apps de delivery até clientes mais velhos que antes pediam por telefone e precisam de interface direta, legível e sem jargões.</li>
+      <li><strong>Uso em mobilidade e atenção dividida:</strong> pedidos feitos no intervalo do trabalho, em casa com a família ou no deslocamento, com uma só mão e sujeitos a conexão instável.</li>
+      <li><strong>Acessibilidade e inclusão:</strong> suporte a contraste WCAG AA/AAA, fonte base de 16px com opção de ampliação, alvos de toque confortáveis (≥ 44×44px) e redução de animações.</li>
+    </ul>
+
+    <h3 class="sub-title">1.4 Identidade visual e sistema de design</h3>
+    <p>
+      A direção de arte evita branco puro e estéticas genéricas, apostando em uma paleta terrosa inspirada em Minas Gerais (linho cru, barro queimado/urucum, folha de couve e café torrado), combinada com o par tipográfico <strong>Fraunces</strong> (títulos com caráter editorial) e <strong>DM Sans</strong> (leitura limpa com números tabulares nos preços). Toda a interface segue escala de espaçamento de 4/8px, apenas 3 raios de borda (6px, 12px e 18px), família única de ícones lineares (traço 1,75px, sem emojis) e 15 fotografias reais dos pratos.
+    </p>
+
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th>Token / Papel</th>
+          <th>Cor (HEX)</th>
+          <th>Uso principal</th>
+          <th>Contraste WCAG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fundo / Cartões</strong></td>
+          <td><span class="swatch" style="background:#F7F3EC"></span><code>#F7F3EC</code> / <span class="swatch" style="background:#FCF9F4"></span><code>#FCF9F4</code></td>
+          <td>Superfície principal e elevação por bordas finas (<code>#E2D8C8</code>)</td>
+          <td>Base neutra quente</td>
+        </tr>
+        <tr>
+          <td><strong>Texto principal / secundário</strong></td>
+          <td><span class="swatch" style="background:#231D18"></span><code>#231D18</code> / <span class="swatch" style="background:#594E44"></span><code>#594E44</code></td>
+          <td>Títulos, corpo de texto, descrições e valores</td>
+          <td>14,8:1 (AAA) / 7,3:1 (AAA)</td>
+        </tr>
+        <tr>
+          <td><strong>Ação primária (Urucum)</strong></td>
+          <td><span class="swatch" style="background:#A63A1F"></span><code>#A63A1F</code> (hover <code>#892D16</code>)</td>
+          <td>CTAs principais, sacola flutuante, aba ativa e seleções</td>
+          <td>6,1:1 com texto claro (AA+)</td>
+        </tr>
+        <tr>
+          <td><strong>Acento vegetal (Couve)</strong></td>
+          <td><span class="swatch" style="background:#2F5233"></span><code>#2F5233</code> / <span class="swatch" style="background:#E2ECE2"></span><code>#E2ECE2</code></td>
+          <td>Status aberto, selos vegetarianos, cartão do entregador</td>
+          <td>8,4:1 (AAA)</td>
+        </tr>
+        <tr>
+          <td><strong>Estados (Sucesso / Alerta / Erro)</strong></td>
+          <td><span class="swatch" style="background:#265C3A"></span><code>#265C3A</code> <span class="swatch" style="background:#8A5600"></span><code>#8A5600</code> <span class="swatch" style="background:#B3261E"></span><code>#B3261E</code></td>
+          <td>Confirmações, obrigatórios, offline e erros inline (sempre ícone + texto)</td>
+          <td>5,5:1 a 7,4:1 (AA+)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- =========================================================
+       SEÇÕES 2 E 3: LINK COMPARTILHÁVEL, FLUXO PRINCIPAL E INTERAÇÕES
+       ========================================================= -->
+  <section class="page-break">
+    <h2 class="sec-title"><span class="sec-num">2.</span> Link Compartilhável do Protótipo</h2>
+    <div class="link-box avoid-break" style="margin:6px 0 10px;padding:9px 12px;font-size:9pt">
+      <strong>Link de acesso ao protótipo navegável (testado em janela anônima):</strong><br>
+      <code>[INSERIR AQUI O LINK PUBLICADO — ex.: https://seu-usuario.github.io/tacho-delivery/ ou https://tacho-delivery.netlify.app]</code>
+      <p style="margin:5px 0 0;font-size:8.2pt;color:var(--ink-2)">
+        <strong>Execução local alternativa:</strong> implementado em HTML, CSS e JS puro (sem build). Execute <code>python -m http.server 8080</code> na pasta do projeto e abra <code>http://localhost:8080</code>. No desktop, a barra superior alterna entre <strong>360×800 (Android)</strong>, <strong>390×844 (iOS)</strong>, <strong>Responsivo</strong>, <strong>Skeletons</strong> e modo <strong>Offline</strong>.
+      </p>
+    </div>
+
+    <h2 class="sec-title" style="margin-bottom:8px"><span class="sec-num">3.</span> Fluxo Principal de Navegação e Interações</h2>
+    <p style="font-size:9.3pt;margin-bottom:8px">
+      O protótipo conecta ponta a ponta toda a jornada de compra sem exigir criação de conta prévia. O cliente entra como visitante, explora e filtra o cardápio, personaliza itens com validação de opções obrigatórias, gerencia a sacola com possibilidade de desfazer remoções, escolhe ou cadastra endereço com cálculo transparente de frete e prazo, fecha o pedido com Pix/cartão/entrega e acompanha as quatro etapas até a chegada.
+    </p>
+
+    <div class="flow-grid avoid-break" style="gap:6px;margin:6px 0 10px">
+      <div class="flow-step">
+        <div class="flow-step__num">Etapa 01</div>
+        <div class="flow-step__title">Entrada leve</div>
+        <div>Acesso imediato como visitante ou login opcional via bottom sheet.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">Etapa 02</div>
+        <div class="flow-step__title">Cardápio</div>
+        <div>Busca, chips de filtro, destaque do dia, categorias e fidelidade.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">Etapa 03</div>
+        <div class="flow-step__title">Detalhes do prato</div>
+        <div>Obrigatórios, adicionais, obs. e preço atualizado ao vivo.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">Etapa 04</div>
+        <div class="flow-step__title">Sacola</div>
+        <div>Editar item, desfazer remoção, cupom e resumo com frete.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">Etapa 05</div>
+        <div class="flow-step__title">Endereço</div>
+        <div>Salvos com taxa/prazo + novo endereço com CEP e instruções.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">Etapa 06</div>
+        <div class="flow-step__title">Pagamento</div>
+        <div>Contato rápido, Pix, cartão ou entrega com validação de troco.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">Etapa 07</div>
+        <div class="flow-step__title">Confirmação</div>
+        <div>Número do pedido, janela horária exata e Pix copia e cola.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">Etapa 08</div>
+        <div class="flow-step__title">Acompanhamento</div>
+        <div>Linha do tempo em 4 etapas, entregador, código e suporte.</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title" style="margin:10px 0 4px">Principais interações implementadas no protótipo</h3>
+    <ul style="font-size:9.1pt;line-height:1.4;margin-bottom:8px">
+      <li><strong>Persistência de estado:</strong> sacola, endereços, cupom, pedidos e preferências de acessibilidade permanecem salvos em <code>localStorage</code> mesmo após recarregar a página ou simular queda de conexão.</li>
+      <li><strong>Validações inline e prevenção de erros:</strong> campos obrigatórios nos pratos, no formulário de endereço e no checkout (incluindo validação de troco inferior ao total) exibem mensagens específicas com ícone + texto e limpam o erro assim que o usuário corrige.</li>
+      <li><strong>Reversibilidade (Desfazer e Cancelar):</strong> remover um item da sacola exibe toast com botão <em>Desfazer</em> por 6 segundos; pedidos recém-enviados podem ser cancelados sem custo enquanto estiverem em <em>Recebido</em>.</li>
+      <li><strong>Autopreenchimento e cupons funcionais:</strong> CEPs reais de BH (como <code>31015-020</code> e <code>30140-071</code>) preenchem rua, bairro, distância e frete automaticamente; cupons <code>MINEIRO10</code> e <code>PRIMEIRACOMPRA</code> recalculam o total em tempo real.</li>
+      <li><strong>Simulação de acompanhamento e resiliência:</strong> a linha do tempo avança automaticamente a cada 9 segundos (com botões para simular etapa manualmente ou pausar), e a interface conta com estados reais de busca vazia, <em>skeletons</em> e modo <em>offline</em>.</li>
+    </ul>
+
+    <div class="callout callout--olive avoid-break" style="padding:8px 12px;margin:6px 0 0;font-size:9pt">
+      <div class="callout__title">Navegação secundária e atalhos de eficiência</div>
+      A barra inferior fixa oferece acesso constante a <strong>Cardápio</strong>, <strong>Pedidos</strong> (com botão <em>Repetir pedido</em> em um toque), <strong>Sacola</strong> (com contador ao vivo) e <strong>Conta</strong> (preferências de acessibilidade e central de ajuda). Transições entre telas duram 150–200ms e são desativadas automaticamente quando <code>prefers-reduced-motion</code> ou o ajuste interno estiver ativo.
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SEÇÃO 4: REGISTRO DAS INTERFACES (MODELO DA SEÇÃO 9)
+       ========================================================= -->
+  <section class="page-break">
+    <h2 class="sec-title"><span class="sec-num">4.</span> Registro Detalhado das Interfaces</h2>
+    <p style="margin-bottom:10px">
+      A seguir estão documentadas as <strong>10 telas principais</strong> e os <strong>3 estados extras de resiliência</strong>, seguindo integralmente o modelo de registro solicitado (captura centralizada em alta resolução, objetivo, funcionalidades e decisões de design).
+    </p>
+
+    <!-- INTERFACE 01 -->
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 01</span> — Entrada leve / Boas-vindas</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/01-entrada.png" alt="Interface 01 Entrada leve 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/01-entrada.png" alt="Interface 01 Entrada leve 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Apresentar a identidade do restaurante, informar de imediato que a cozinha está aberta e permitir explorar o cardápio sem a barreira de um cadastro obrigatório.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Logotipo SVG e selo de localização (Santa Tereza, BH); mosaico fotográfico de pratos reais; indicador de horário (<em>Aberto agora · fechamos às 22h30</em>); resumo dos benefícios do app; botão primário <em>Ver cardápio como visitante</em> e botão secundário <em>Já peço no Tacho · Entrar</em>, que abre um <em>bottom sheet</em> de login opcional por telefone ou e-mail com validação inline.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Hierarquia clara direcionada ao CTA primário em barro queimado (<code>#A63A1F</code>, contraste 6,1:1). A altura do mosaico e dos blocos foi calibrada após testes para que ambos os botões fiquem visíveis acima da dobra tanto em 360×800 quanto em 390×844, reduzindo abandono no primeiro acesso.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 02 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 02</span> — Início / Cardápio</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/02-inicio.png" alt="Interface 02 Início Cardápio 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/02-inicio.png" alt="Interface 02 Início Cardápio 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Facilitar a descoberta de pratos, deixar endereço, prazo e taxa de entrega visíveis desde o início e manter o acesso à sacola sempre ao alcance do polegar.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Cabeçalho com seletor de endereço ativo (prazo e frete inclusos); faixa de aviso da cozinha; busca instantânea por prato ou ingrediente com botão de limpar; chips de filtro combináveis (<em>Vegetariano</em>, <em>Sem lactose</em>, <em>Até R$ 40</em>, <em>Para dividir</em>); selo de fidelidade <em>Clube do Tacho</em> (3/6 selos); cartão editorial de <em>Prato do dia</em>; abas roláveis de categorias fixas no topo; lista de pratos com selos e gramaturas; barra flutuante <em>Ver sacola</em> e barra de navegação inferior.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Ritmo visual variado alternando destaque fotográfico horizontal, faixa de fidelidade e lista separada por divisórias finas de 1px. O truncamento seguro do endereço evita colisão com o logotipo em telas de 360px, e o degradê sutil na borda direita dos chips indica rolagem horizontal.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 03 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 03</span> — Detalhes e Personalização do Produto</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/03-detalhe-produto.png" alt="Interface 03 Detalhes do produto 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/03-detalhe-produto.png" alt="Interface 03 Detalhes do produto 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Apoiar a decisão de compra e eliminar erros de anotação de telefone/WhatsApp, estruturando escolhas obrigatórias, adicionais e observações de forma inequívoca.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Foto principal com botão Voltar (44×44px); selos (<em>Mais pedido</em>), gramatura, tempo de preparo e tags de alergênicos (<em>Contém ovo</em>, <em>Sem lactose</em>); grupos obrigatórios com selo dinâmico (<em>Obrigatório</em> → <em>Concluído</em> com ícone de check); adicionais opcionais com valor transparente; campo de observações (limite 140 caracteres); seletor de quantidade e botão fixo <em>Adicionar · R$ XX,XX</em> atualizado ao vivo. Tentar adicionar sem escolha obrigatória destaca o bloco, exibe alerta e rola automaticamente até ele.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Uso de <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code> para leitores de tela, alvos de seleção de linha inteira (altura ≥ 48px) e números tabulares no botão fixo. Os toasts de aviso posicionam-se acima do rodapé para nunca bloquear o CTA principal.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 04 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 04</span> — Sacola / Carrinho</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/04-sacola.png" alt="Interface 04 Sacola 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/04-sacola.png" alt="Interface 04 Sacola 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Permitir revisão clara de cada prato personalizado, alteração de quantidades sem medo de errar e visualização completa de subtotal, entrega, cupom e total antes de pagar.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Cartão do endereço ativo com atalho <em>Trocar</em>; lista de itens detalhando escolhas e observações; controle de quantidade (ícone vira lixeira quando quantidade = 1) com <strong>toast de Desfazer</strong> por 6s ao remover; link <em>Editar</em> que reabre o item preenchido; sugestões complementares (<em>Vai uma quitanda ou bebida?</em>); campo de cupom com validação (<code>MINEIRO10</code>, <code>PRIMEIRACOMPRA</code>); resumo financeiro discriminado; estado vazio ilustrado com retorno rápido ao cardápio.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Separação clara entre ações secundárias (<em>Editar</em>, <em>Adicionar mais itens</em>) e o avanço no rodapé fixo com o total visível ao lado de <em>Continuar</em>, reduzindo surpresas de preço no checkout.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 05 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 05</span> — Endereço de Entrega</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/05-endereco.png" alt="Interface 05 Endereço 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/05-endereco.png" alt="Interface 05 Endereço 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Definir com precisão onde o pedido será entregue, deixando distância, prazo e taxa de entrega explícitos e reduzindo desencontros na portaria.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Lista de endereços salvos em formato de cartões selecionáveis (<em>Casa – Santa Tereza</em> e <em>Trabalho – Savassi</em>) exibindo km, prazo e valor do frete; formulário expansível <em>Cadastrar novo endereço</em> com máscara e busca local de CEP, campos de rua, número, complemento, bairro, ponto de referência e chips prontos de instrução ao entregador (<em>Deixar na portaria</em>, <em>Tocar interfone</em>, <em>Ligar ao chegar</em>). Validação inline campo a campo com limpeza imediata do erro ao digitar ou autopreencher.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> O cartão selecionado combina borda em destaque, preenchimento suave e selo <em>Em uso</em> com ícone de check (não dependendo apenas de cor). Teclados numéricos (<code>inputmode="numeric"</code>) aceleram a digitação do CEP em mobilidade.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 06 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 06</span> — Pagamento e Revisão Final</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/06-pagamento.png" alt="Interface 06 Pagamento 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/06-pagamento.png" alt="Interface 06 Pagamento 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Concentrar a escolha da forma de pagamento e a revisão integral do pedido em uma tela transparente, sem exigir criação de senha para concluir a compra.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Bloco <em>Quem recebe</em> (para visitante, solicita apenas nome e celular com máscara; oferece atalho <em>Já tenho conta</em>); resumo do endereço com botão <em>Alterar</em>; três métodos de pagamento expansíveis — <strong>Pix</strong>, <strong>Cartão pelo app</strong> (salvo ou novo com máscaras e validação) e <strong>Pagar na entrega</strong> (maquininha ou dinheiro com campo <em>Troco para quanto?</em> validando valor ≥ total e opção <em>Não preciso de troco</em>); resumo completo dos itens, valores, política de cancelamento e botão <em>Confirmar pedido</em> com estado de carregamento.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Progressive disclosure mantém os formulários secundários recolhidos até a seleção do método. O estado <em>is-loading</em> com spinner desabilita o botão durante o envio, prevenindo pedidos duplicados em conexões móveis lentas.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 07 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 07</span> — Confirmação do Pedido</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/07-confirmacao.png" alt="Interface 07 Confirmação 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/07-confirmacao.png" alt="Interface 07 Confirmação 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Dar retorno imediato e tranquilizador após o envio, informando o número do pedido, o horário previsto de chegada e, quando aplicável, o pagamento via Pix.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Ícone e selo de confirmação, número do pedido (<code>#4829</code>), janela horária calculada em tempo real, bloco <em>Pix copia e cola</em> com botão funcional de cópia e toast de feedback, resumo de pagamento/itens/total, atualização do saldo de fidelidade (<em>Clube do Tacho</em>) e botões para <em>Acompanhar preparo e entrega</em> ou <em>Voltar ao cardápio</em>.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Exibir uma faixa horária real (ex.: <em>13:46 – 13:56</em>) em vez de apenas minutos genéricos facilita o planejamento do usuário com atenção dividida. A paleta verde de sucesso aparece sempre associada a ícone e texto explícito.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 08 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 08</span> — Acompanhamento da Entrega</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/08-acompanhamento.png" alt="Interface 08 Acompanhamento 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/08-acompanhamento.png" alt="Interface 08 Acompanhamento 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Comunicar com clareza cada etapa após a compra — eliminando a insegurança e a necessidade de ligar para o restaurante perguntando se o pedido já saiu.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Cabeçalho com número do pedido e botão <em>Ajuda</em>; cartão de status atual com previsão; controles de simulação (<em>Simular próxima etapa</em> e <em>Pausar/Retomar automático</em>); cartão do entregador próprio com código de confirmação de 4 dígitos na etapa <em>Saiu para entrega</em>; linha do tempo vertical em 4 fases (<em>Pedido recebido</em> → <em>Em preparo no fogão</em> → <em>Saiu para entrega</em> → <em>Entregue</em>) com horários reais; resumo do pedido; folha inferior de suporte e botão de cancelamento sem custo enquanto em <em>Recebido</em>.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Cada marco da linha do tempo diferencia visualmente concluído (verde + check), atual (terracota + ícone da etapa + <code>aria-current="step"</code>) e futuro (neutro), assegurando leitura rápida inclusive para usuários daltônicos.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 09 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 09</span> — Meus Pedidos (Histórico e Recompra)</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/09-pedidos.png" alt="Interface 09 Meus pedidos 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/09-pedidos.png" alt="Interface 09 Meus pedidos 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Oferecer acesso rápido ao pedido em andamento e agilizar a recompra de pratos recorrentes sem precisar remontar toda a sacola.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Cartão destacado para pedido ativo com atalho direto <em>Ver status</em>; lista cronológica de pedidos anteriores com número, data, itens, total e ação <em>Repetir pedido</em>, que adiciona os itens de volta à sacola em um único toque e direciona para revisão.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Aplica diretamente as heurísticas de <em>Eficiência de uso</em> e <em>Reconhecimento em vez de memorização</em>. O cartão do pedido ativo usa contorno em destaque para se separar imediatamente do histórico já entregue.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 10 -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 10</span> — Conta, Acessibilidade e Ajuda</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure">
+              <img src="../prints/390x844/10-conta-acessibilidade.png" alt="Interface 10 Conta e Acessibilidade 390x844">
+              <figcaption>390×844 (iOS)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img src="../prints/360x800/10-conta-acessibilidade.png" alt="Interface 10 Conta e Acessibilidade 360x800">
+              <figcaption>360×800 (Android)</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Centralizar o acesso opcional à conta, ajustes de conforto visual/motor, canais reais de atendimento do restaurante e atalhos para testar estados de resiliência.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> Cartão de perfil (visitante ou conectado) com botão <em>Entrar</em>/<em>Sair</em>; interruptores acessíveis (<code>role="switch"</code>) para <strong>Texto ampliado</strong> e <strong>Reduzir animações</strong> persistidos no aparelho; endereço físico, horário e telefones do Tacho; acesso à folha de <em>Central de ajuda</em> e botões de demonstração de modo <em>offline</em> e <em>skeletons</em>.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Coloca preferências de acessibilidade em linguagem cotidiana (<em>Conforto de leitura</em>) e em controles simples de ligar/desligar, atendendo usuários com baixa visão ou sensibilidade a movimento sem depender apenas de configurações do sistema operacional.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- INTERFACE 11: ESTADOS EXTRAS DE RESILIÊNCIA -->
+  <section class="page-break">
+    <table class="iface-card">
+      <tr><th class="iface-head"><span class="iface-head__num">Interface nº 11 (Extras)</span> — Estados de Resiliência: Sem Conexão, Busca Vazia e Carregamento</th></tr>
+      <tr>
+        <td class="iface-img-cell">
+          <div class="iface-shots">
+            <figure class="shot-figure shot-figure--trio">
+              <img src="../prints/390x844/11-estado-sem-conexao.png" alt="Estado sem conexão">
+              <figcaption>Sem conexão</figcaption>
+            </figure>
+            <figure class="shot-figure shot-figure--trio">
+              <img src="../prints/390x844/12-estado-busca-vazia.png" alt="Busca sem resultados">
+              <figcaption>Busca vazia</figcaption>
+            </figure>
+            <figure class="shot-figure shot-figure--trio">
+              <img src="../prints/390x844/13-estado-skeleton.png" alt="Carregamento skeletons">
+              <figcaption>Skeletons</figcaption>
+            </figure>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Objetivo:</span> Tratar cenários reais de conexão instável, pesquisas sem correspondência e latência de rede sem frustrar o usuário nem perder o trabalho já feito na sacola.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Funcionalidades:</span> <strong>Sem conexão:</strong> barra persistente de aviso no topo e tela dedicada informando que a sacola continua salva, com botão <em>Tentar novamente</em> e opção de seguir consultando o cardápio. <strong>Busca vazia:</strong> mensagem acolhedora com o termo digitado, botão <em>Limpar busca e filtros</em> e chips de atalho para pratos populares. <strong>Skeletons:</strong> placeholders estruturais que antecipam o layout do destaque e da lista de pratos com atributo <code>aria-busy="true"</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">Decisões de design:</span> Todos os estados oferecem saída clara e imediata (recuperação de erro) e respeitam <code>prefers-reduced-motion</code> desativando a animação de brilho nos skeletons quando solicitado.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- =========================================================
+       SEÇÃO 5: IHC, HEURÍSTICAS DE NIELSEN, ACESSIBILIDADE E RESPONSIVIDADE
+       ========================================================= -->
+  <section class="page-break">
+    <h2 class="sec-title"><span class="sec-num">5.</span> Usabilidade, Acessibilidade, Consistência e Responsividade</h2>
+
+    <h3 class="sub-title">5.1 Revisão pelas 10 Heurísticas de Nielsen e ajustes realizados</h3>
+    <p>
+      Após concluir a primeira versão navegável, realizamos um teste ponta a ponta no navegador (em 390×844 e 360×800), revisando cada tela à luz das 10 heurísticas de Jakob Nielsen e aplicando melhorias concretas antes da entrega final:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:24%">Heurística de Nielsen</th>
+          <th style="width:41%">Aplicação no protótipo</th>
+          <th style="width:35%">Ajuste feito após teste no navegador</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Visibilidade do status</strong></td>
+          <td>Horário no topo, preço atualizado ao vivo, spinner no envio, linha do tempo de 4 etapas com horários, barra offline e skeletons.</td>
+          <td>Toasts reposicionados acima do rodapé fixo e da sacola flutuante (<code>.is-above-footer</code> / <code>.is-above-cart</code>) para não cobrir botões.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Mundo real</strong></td>
+          <td>Vocabulário mineiro natural (<em>sacola</em>, <em>ponto do ovo</em>, <em>troco para quanto?</em>), gramaturas em g/ml, preços em R$ e bairros de BH.</td>
+          <td>Ajustada a frase do entregador quando a entrega ocorre no próprio bairro <em>Santa Tereza</em>, eliminando redundância textual.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Controle e liberdade</strong></td>
+          <td>Acesso como visitante, botão Voltar padrão, <em>Desfazer</em> ao remover da sacola, edição de itens, cancelamento em <em>Recebido</em> e <code>Esc</code> em modais.</td>
+          <td>Incluído botão de <em>Pausar/Retomar</em> o avanço automático do rastreamento para inspeção controlada.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Consistência e padrões</strong></td>
+          <td>Paleta única, 3 raios, escala 4/8px, ícones lineares consistentes, navegação inferior fixa e cabeçalho interno padronizado.</td>
+          <td>Ocultado o botão nativo duplicado de limpar busca do WebKit (<code>::-webkit-search-cancel-button</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>5. Prevenção de erros</strong></td>
+          <td>Máscaras automáticas (CEP, telefone, cartão), validação de troco ≥ total, bloqueio de duplo clique no envio e ícone de lixeira em qty = 1.</td>
+          <td>Erros inline do formulário de endereço agora somem imediatamente ao digitar ou ao autopreencher pelo CEP.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Reconhecimento vs. memorização</strong></td>
+          <td>Endereço, prazo e frete visíveis no topo e na sacola; selos <em>Concluído</em>; dicas de cupons; chips de instrução ao entregador e <em>Repetir pedido</em>.</td>
+          <td>Encurtados placeholders de busca e referência para não cortarem em 360px; adicionado fade lateral nos filtros roláveis.</td>
+        </tr>
+        <tr>
+          <td><strong>7. Flexibilidade e eficiência</strong></td>
+          <td>Entrada sem cadastro, filtros combináveis, <em>Repetir pedido</em> em 1 toque, cartão salvo opcional e autopreenchimento de CEP.</td>
+          <td>Compactação da tela de entrada para manter os dois botões visíveis sem rolagem nos dois tamanhos de smartphone.</td>
+        </tr>
+        <tr>
+          <td><strong>8. Estética minimalista</strong></td>
+          <td>Superfícies quentes com bordas finas, foco nas fotos reais dos pratos e checkout dividido em blocos escaneáveis.</td>
+          <td>Selo encurtado para <em>Obrigatório</em> (sem quebra em 2 linhas) e barra de rolagem interna estilizada em 5px.</td>
+        </tr>
+        <tr>
+          <td><strong>9. Diagnóstico e recuperação de erros</strong></td>
+          <td>Mensagens específicas e acionáveis (ex.: valor mínimo do troco, cupons válidos), scroll automático ao campo faltante e tela offline recuperável.</td>
+          <td>Corrigido singular/plural no <code>aria-label</code> da sacola flutuante (<em>1 item</em> vs. <em>2 itens</em>) e leitura de metadados de endereço.</td>
+        </tr>
+        <tr>
+          <td><strong>10. Ajuda e documentação</strong></td>
+          <td>Central de ajuda direta (atraso, item errado, ligação sem robô) acessível no acompanhamento e na aba Conta; política de cancelamento no checkout.</td>
+          <td>Revisada a hierarquia da folha inferior de ajuda para resolução em até dois toques.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page-break">
+    <h3 class="sub-title" style="margin-top:0">5.2 Acessibilidade e estratégia multiplataforma (Android, iOS e Desktop)</h3>
+
+    <div class="two-col avoid-break">
+      <div class="mini-card">
+        <h4>Acessibilidade aplicada (WCAG AA/AAA)</h4>
+        <ul style="margin-bottom:0">
+          <li>Contraste testado ≥ 5,5:1 em todos os textos e botões.</li>
+          <li>Fonte base de 16px + interruptor <strong>Texto ampliado</strong> (18px).</li>
+          <li>Alvos de toque ≥ 44×44px (atendendo HIG iOS e Material Android).</li>
+          <li>Redundância visual: estados usam <strong>cor + ícone + texto</strong>.</li>
+          <li>Navegação por teclado com <code>skip-link</code>, <code>:focus-visible</code>, <code>aria-live</code> e rótulos em todos os campos.</li>
+          <li>Suporte a <code>prefers-reduced-motion</code> + toggle manual.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Estratégia multiplataforma</h4>
+        <ul style="margin-bottom:0">
+          <li><strong>Mobile-first neutro:</strong> barra inferior em 4 abas, CTAs fixos na zona do polegar e <em>bottom sheets</em> familiares em Android e iOS.</li>
+          <li><strong>Dois viewports validados:</strong> <code>360×800</code> (Android compacto) e <code>390×844</code> (iOS atual), com 0 overflow horizontal.</li>
+          <li><strong>Teclados móveis corretos:</strong> uso de <code>inputmode</code> (numérico, telefone, decimal) e <code>viewport-fit=cover</code>.</li>
+          <li><strong>Tablet/Desktop:</strong> frame centralizado com barra externa de alternância de tamanhos (ocultado automaticamente em telas &lt; 640px).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="iface-img-cell avoid-break" style="border:1px solid var(--border);border-radius:8px;margin:8px 0 12px;padding:9px !important">
+      <figure class="shot-figure shot-figure--desktop">
+        <img src="../prints/desktop-frame.png" alt="Visualização no frame desktop com seletor de viewport">
+        <figcaption>Adaptação para desktop/tablet: frame centralizado com seletor 360×800 (Android), 390×844 (iOS), Responsivo, Skeletons e Offline</figcaption>
+      </figure>
+    </div>
+
+    <h2 class="sec-title" style="margin-top:10px;margin-bottom:8px"><span class="sec-num">6.</span> Considerações Finais</h2>
+
+    <div class="two-col avoid-break">
+      <div class="mini-card">
+        <h4>Limitações atuais do protótipo</h4>
+        <ul style="margin-bottom:0">
+          <li><strong>Sem backend real:</strong> consulta de CEP, pagamento Pix/cartão e avanço do entregador são simulados localmente com <code>localStorage</code>.</li>
+          <li><strong>Autenticação simplificada:</strong> o login opcional armazena dados apenas no navegador, sem validação por SMS/OTP.</li>
+          <li><strong>Sem mapa GPS ao vivo:</strong> o rastreamento usa linha do tempo, nome do entregador e código de 4 dígitos.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Aprendizados e melhorias futuras</h4>
+        <ul style="margin-bottom:0">
+          <li><strong>Aprendizados:</strong> testar o protótipo interativo em 360px revelou problemas invisíveis em mockups estáticos (toasts sobre CTAs, truncamento de cabeçalho e limpeza de validação inline).</li>
+          <li><strong>Próximos passos:</strong> integração com PDV da cozinha e Pix real, rastreamento em mapa, agendamento de pedidos (ex.: feijoada de sábado) e testes com usuários reais (incluindo público 60+ e leitores de tela).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout avoid-break" style="margin-top:10px">
+      <div class="callout__title">Síntese da entrega</div>
+      O protótipo navegável do <strong>Tacho</strong> atende integralmente aos requisitos funcionais, às 6 interfaces obrigatórias (expandidas para 10 telas + 3 estados de resiliência) e aos critérios de IHC, demonstrando como decisões simples de clareza, prevenção de erros e acessibilidade transformam um fluxo antes sujeito a falhas em uma experiência confiável.
+    </div>
+  </section>
+
+</body>
+</html>
